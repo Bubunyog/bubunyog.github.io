@@ -1,12 +1,18 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1A1A40" />
-  <meta name="description" content="BUBUNYOG is a student-led research initiative evaluating the practical usability and consumer acceptability of locally formulated beeswax food wrap, inspired by Batangas bee farms." />
-<link rel="icon" type="image/png" href="./logo.png">
-  <title>Product Guide | BUBUNYOG | Small Wraps, Big Impact</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1A1A40">
+  <meta name="description" content="The BUBUNYOG recipe book: learn how to make a locally formulated beeswax food wrap using beeswax, coconut oil, and pine rosin.">
+
+  <link rel="icon" type="image/png" href="./logo.png">
+  <title>The Guide | BUBUNYOG</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -20,241 +26,1024 @@
               honey: '#F9C74F',
               amber: '#F59E0B',
               cream: '#FFF9E9',
-              pale: '#FFFDF6'
+              pale: '#FFFDF6',
+              paper: '#F5EBD6',
+              ink: '#493C2D'
             }
           },
           fontFamily: {
-            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']
+            sans: ['DM Sans', 'sans-serif'],
+            brand: ['Manrope', 'sans-serif'],
+            handwritten: ['Caveat', 'cursive']
           },
           boxShadow: {
-            warm: '0 18px 55px rgba(26, 26, 64, 0.12)'
+            warm: '0 15px 45px rgba(26,26,64,.09)',
+            paper: '0 5px 18px rgba(80,60,30,.09)'
           }
         }
       }
-    };
+    }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
   <script src="https://unpkg.com/lucide@latest"></script>
+
   <style>
     :root {
       --navy: #1A1A40;
-      --blue: #1F2937;
       --honey: #F9C74F;
-      --amber: #F59E0B;
       --cream: #FFF9E9;
     }
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-    body { font-family: 'DM Sans', sans-serif; color: var(--blue); background: #fffdf6; }
-    h1, h2, h3, .brand-font { font-family: 'Manrope', sans-serif; }
-    .section-rule { height: 6px; background: linear-gradient(90deg, var(--navy) 0 42%, var(--honey) 42% 72%, var(--amber) 72%); }
-    .hero-grid {
-      background-color: var(--navy);
-      background-image: radial-gradient(circle at 82% 18%, rgba(249,199,79,.18), transparent 26%),
-        radial-gradient(circle at 8% 88%, rgba(245,158,11,.12), transparent 30%);
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
     }
-    .dot-pattern {
-      background-image: radial-gradient(rgba(249,199,79,.36) 1px, transparent 1px);
-      background-size: 18px 18px;
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: #302E39;
+      background: #FFFDF6;
     }
-    .floaty { animation: float 5s ease-in-out infinite; }
-    .floaty-slow { animation: float 6.5s ease-in-out infinite; animation-delay: .6s; }
-    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    .meaning-card { transition: transform .25s ease, box-shadow .25s ease; }
-    .meaning-card:hover { transform: translateY(-6px); box-shadow: 0 20px 45px rgba(26,26,64,.12); }
-    .tab-button[aria-selected="true"] { color: var(--navy); background: var(--honey); border-color: var(--honey); }
-    .step-panel { animation: fadeIn .25s ease; }
-    @keyframes fadeIn { from { opacity: .2; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-    .focus-ring:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
-      .reveal { opacity: 1; transform: none; }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Manrope', sans-serif;
+    }
+
+    .handwritten {
+      font-family: 'Caveat', cursive;
+    }
+
+    .hero {
+      background:
+        radial-gradient(circle at 85% 15%, rgba(249,199,79,.18), transparent 27%),
+        radial-gradient(circle at 5% 90%, rgba(245,158,11,.12), transparent 30%),
+        var(--navy);
+    }
+
+    .paper-card {
+      background: #FFF9E9;
+      background-image: radial-gradient(rgba(160,120,60,.08) .7px, transparent .7px);
+      background-size: 12px 12px;
+      border: 1px solid #EADBBE;
+    }
+
+    .recipe-card {
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .recipe-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 15px 35px rgba(26,26,64,.10);
+    }
+
+    .step-number {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--honey);
+      color: var(--navy);
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .step-photo {
+      background: linear-gradient(135deg, #F5EBD6, #FFF9E9);
+      min-height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .step-photo img {
+      width: 100%;
+      height: 100%;
+      min-height: 190px;
+      object-fit: cover;
+    }
+
+    .check-item {
+      cursor: pointer;
+      transition: background .2s ease;
+    }
+
+    .check-item:has(input:checked) {
+      background: #F8EDCE;
+    }
+
+    .check-item input:checked + span {
+      text-decoration: line-through;
+      color: #8A806F;
+    }
+
+    .video-placeholder {
+      background:
+        linear-gradient(rgba(26,26,64,.70), rgba(26,26,64,.80)),
+        url('https://images.unsplash.com/photo-1471943311424-646960669fbc?auto=format&fit=crop&w=1400&q=85') center/cover;
+    }
+
+    .focus-ring:focus-visible {
+      outline: 3px solid #F59E0B;
+      outline-offset: 3px;
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
     }
   </style>
 </head>
+
 <body>
+
+<!-- NAVIGATION -->
 <header class="sticky top-0 z-50 border-b border-bubun-navy/10 bg-bubun-pale/95 backdrop-blur-md">
-    <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8" aria-label="Main navigation">
-      <a href="index.html" class="focus-ring flex min-w-0 items-center gap-2 rounded-lg" aria-label="BUBUNYOG home">
-        <img src="./logo.png" alt="BUBUNYOG bee logo" class="h-11 w-11 shrink-0 rounded-xl object-contain" />
-        <span class="min-w-0">
-          <span class="brand-font block text-lg font-extrabold leading-tight tracking-tight text-bubun-navy sm:text-xl">BUBUNYOG</span>
-          <span class="hidden text-[10px] font-semibold leading-tight text-slate-600 sm:block">Building Unity for Nature, Youth &amp; Our Generation</span>
-        </span>
-      </a>
-      <button id="menu-toggle" class="focus-ring inline-flex h-11 w-11 items-center justify-center rounded-xl border border-bubun-navy/15 text-bubun-navy md:hidden" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
-        <i data-lucide="menu" class="h-5 w-5"></i>
-      </button>
-      <div class="hidden items-center gap-6 md:flex">
-        <a class="nav-link text-sm font-semibold text-slate-700 hover:text-bubun-amber" href="index.html">Home</a>
-        <a class="nav-link text-sm font-semibold text-slate-700 hover:text-bubun-amber" href="about.html">About Us</a>
-        <a class="nav-link text-sm font-semibold text-slate-700 hover:text-bubun-amber" href="products.html">Products</a>
-        <a class="nav-link text-sm font-semibold text-slate-700 hover:text-bubun-amber" href="guide.html">Guide</a>
-        <a class="nav-link text-sm font-semibold text-slate-700 hover:text-bubun-amber" href="why-our-wraps.html">Why our wraps?</a>
-        <a class="text-sm font-semibold text-slate-700 hover:text-bubun-amber" href="community.html">Community</a><a class="rounded-full bg-bubun-navy px-5 py-2.5 text-sm font-bold text-white transition hover:bg-bubun-blue focus-ring" href="contact.html">Contact</a>
+  <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8" aria-label="Main navigation">
+
+    <a href="index.html" class="focus-ring flex items-center gap-2 rounded-lg">
+      <img src="./logo.png" alt="BUBUNYOG logo" class="h-11 w-11 rounded-xl object-contain">
+      <span>
+        <span class="brand-font block text-lg font-extrabold text-bubun-navy sm:text-xl">BUBUNYOG</span>
+        <span class="hidden text-[10px] font-semibold text-slate-600 sm:block">Building Unity for Nature, Youth &amp; Our Generation</span>
+      </span>
+    </a>
+
+    <button id="menu-toggle" class="focus-ring flex h-11 w-11 items-center justify-center rounded-xl border border-bubun-navy/15 text-bubun-navy md:hidden" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+      <i data-lucide="menu" class="h-5 w-5"></i>
+    </button>
+
+    <div class="hidden items-center gap-6 md:flex">
+      <a href="index.html" class="text-sm font-semibold text-slate-700 hover:text-bubun-amber">Home</a>
+      <a href="about.html" class="text-sm font-semibold text-slate-700 hover:text-bubun-amber">About Us</a>
+      <a href="products.html" class="text-sm font-semibold text-slate-700 hover:text-bubun-amber">Products</a>
+      <a href="guide.html" aria-current="page" class="text-sm font-extrabold text-bubun-amber">Guide</a>
+      <a href="why-our-wraps.html" class="text-sm font-semibold text-slate-700 hover:text-bubun-amber">Why our wraps?</a>
+      <a href="community.html"
+   class="text-sm font-semibold text-slate-700 hover:text-bubun-amber">
+  Community
+</a>
+      <a href="about.html#contact" class="rounded-full bg-bubun-navy px-5 py-2.5 text-sm font-bold text-white hover:bg-bubun-blue">Contact</a>
+    </div>
+  </nav>
+
+  <div id="mobile-menu" class="hidden border-t border-bubun-navy/10 bg-white px-4 pb-4 pt-2 md:hidden">
+    <div class="mx-auto grid max-w-7xl gap-1">
+      <a href="index.html" class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream">Home</a>
+      <a href="about.html" class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream">About Us</a>
+      <a href="products.html" class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream">Products</a>
+      <a href="guide.html" aria-current="page" class="mobile-link rounded-lg bg-bubun-cream px-3 py-3 font-bold text-bubun-navy">Guide</a>
+      <a href="why-our-wraps.html" class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream">Why our wraps?</a>
+      <a href="community.html"
+   class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream">
+  Community
+</a>
+      <a href="about.html#contact" class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream">Contact</a>
+    </div>
+  </div>
+</header>
+
+
+<main>
+
+<!-- RECIPE BOOK COVER -->
+<section class="hero relative overflow-hidden px-4 py-20 text-white sm:px-6 sm:py-28 lg:px-8">
+  <div class="mx-auto grid max-w-7xl items-center gap-12 md:grid-cols-2">
+
+    <div>
+      <p class="text-xs font-extrabold uppercase tracking-[.25em] text-bubun-honey">
+        The BUBUNYOG recipe book
+      </p>
+
+      <h1 class="brand-font mt-5 text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
+        A little wax,<br>
+        a little oil,<br>
+        <span class="text-bubun-honey">a lot of purpose.</span>
+      </h1>
+
+      <p class="mt-6 max-w-xl text-base leading-8 text-slate-200 sm:text-lg">
+        Ready to make your own reusable food wrap? Follow our research-based recipe and discover how beeswax, coconut oil, and pine rosin come together to coat a simple piece of cotton fabric.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#ingredients" class="rounded-full bg-bubun-honey px-6 py-3 font-extrabold text-bubun-navy transition hover:bg-white">
+          Let's get started
+          <i data-lucide="arrow-down" class="ml-1 inline h-4 w-4"></i>
+        </a>
+        <a href="#steps" class="rounded-full border border-white/40 px-6 py-3 font-bold text-white hover:bg-white/10">
+          See the steps
+        </a>
       </div>
-    </nav>
-    <div id="mobile-menu" class="hidden border-t border-bubun-navy/10 bg-white px-4 pb-4 pt-2 md:hidden">
-      <div class="mx-auto grid max-w-7xl gap-1">
-        <a class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream" href="index.html">Home</a>
-        <a class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream" href="about.html">About Us</a>
-        <a class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream" href="products.html">Products</a>
-        <a class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream" href="guide.html">Guide</a>
-        <a class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream" href="why-our-wraps.html">Why our wraps?</a>
-        <a class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream" href="community.html">Community</a><a class="mobile-link rounded-lg bg-bubun-honey px-3 py-3 font-bold text-bubun-navy" href="contact.html">Contact</a>
+
+      <div class="mt-10 flex flex-wrap gap-6 text-sm text-slate-300">
+        <span><i data-lucide="book-open" class="mr-1 inline h-4 w-4 text-bubun-honey"></i> Step-by-step recipe</span>
+        <span><i data-lucide="leaf" class="mr-1 inline h-4 w-4 text-bubun-honey"></i> Locally inspired</span>
       </div>
     </div>
-  </header>
 
-  
-<main id="main">
-<section id="guide" class="bg-bubun-navy px-4 py-16 text-white sm:px-6 sm:py-20 lg:px-8">
-      <div class="mx-auto max-w-7xl">
-        <div class="reveal mx-auto max-w-3xl text-center">
-          <p class="text-xs font-extrabold uppercase tracking-[.22em] text-bubun-honey">From experiment to guide</p>
-          <h2 class="brand-font mt-3 text-3xl font-extrabold leading-tight sm:text-4xl">The BUBUNYOG Product Guide</h2>
-          <p class="mt-5 leading-8 text-slate-300">This section is a work in progress. Once our experiment is complete, we will publish our actual ingredients, measured quantities, preparation steps, photographs, and a video of our team making and testing the wrap. We will not list a “final recipe” until it is based on our tested procedure.</p>
-        </div>
-        <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          <article class="overflow-hidden rounded-3xl bg-white text-slate-700 shadow-warm">
-            <img src="https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&w=900&q=80" alt="Honeycomb and beeswax, placeholder image to replace with the team's materials" class="h-48 w-full object-cover" loading="lazy">
-            <div class="p-5"><p class="text-xs font-extrabold uppercase tracking-widest text-bubun-amber">Step 01</p><h3 class="brand-font mt-2 text-lg font-extrabold text-bubun-navy">Ingredients &amp; Measurements</h3><p class="mt-2 text-sm leading-6 text-slate-600">We will add the exact amount of unrefined beeswax, virgin coconut oil, cotton fabric, and other materials actually used in our trial.</p><p class="mt-3 text-xs font-bold text-slate-500">Photo placeholder — replace with experiment photo</p></div>
-          </article>
-          <article class="overflow-hidden rounded-3xl bg-white text-slate-700 shadow-warm">
-            <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=80" alt="People working together at a table, placeholder for the research team" class="h-48 w-full object-cover" loading="lazy">
-            <div class="p-5"><p class="text-xs font-extrabold uppercase tracking-widest text-bubun-amber">Step 02</p><h3 class="brand-font mt-2 text-lg font-extrabold text-bubun-navy">Preparation &amp; Application</h3><p class="mt-2 text-sm leading-6 text-slate-600">Step-by-step photographs will show how our team prepares the fabric, melts and applies the mixture, and allows the wrap to cool.</p><p class="mt-3 text-xs font-bold text-slate-500">Photo placeholder — replace with team photo</p></div>
-          </article>
-          <article class="overflow-hidden rounded-3xl bg-white text-slate-700 shadow-warm">
-            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80" alt="Video production placeholder for the team's process demonstration" class="h-48 w-full object-cover" loading="lazy">
-            <div class="p-5"><p class="text-xs font-extrabold uppercase tracking-widest text-bubun-amber">Step 03</p><h3 class="brand-font mt-2 text-lg font-extrabold text-bubun-navy">Our Video Demonstration</h3><p class="mt-2 text-sm leading-6 text-slate-600">An embedded video will document the actual procedure, safety precautions, and important observations from our experiment.</p><p class="mt-3 text-xs font-bold text-slate-500">Video embed to be added after testing</p></div>
-          </article>
-          <article class="overflow-hidden rounded-3xl bg-white text-slate-700 shadow-warm">
-            <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=80" alt="Notebook for recording experiment results, placeholder image" class="h-48 w-full object-cover" loading="lazy">
-            <div class="p-5"><p class="text-xs font-extrabold uppercase tracking-widest text-bubun-amber">Step 04</p><h3 class="brand-font mt-2 text-lg font-extrabold text-bubun-navy">Testing &amp; Care</h3><p class="mt-2 text-sm leading-6 text-slate-600">We will add our observed results for flexibility, adhesion, sealability, handling, limitations, and recommended care based on the finished product.</p><p class="mt-3 text-xs font-bold text-slate-500">Results pending completion of experiment</p></div>
-          </article>
-        </div>
-        <div class="mt-8 rounded-2xl border border-white/15 bg-white/5 p-5 sm:p-6">
-          <div class="flex items-start gap-3"><i data-lucide="shield-check" class="mt-1 h-5 w-5 shrink-0 text-bubun-honey"></i><div><h3 class="font-extrabold text-bubun-honey">Safety and responsible use</h3><p class="mt-2 text-sm leading-7 text-slate-300">The guide will include adult supervision and safe handling of hot wax. Beeswax wraps should not be used in ovens or microwaves and are generally unsuitable for direct contact with raw meat or other high-risk foods. Final food-use recommendations will be based on appropriate guidance and the limits of our testing.</p></div></div>
+    <!-- Replace this image with your finished wrap photo when available -->
+    <div class="relative">
+      <div class="absolute -inset-4 rounded-[2rem] bg-bubun-honey/20 blur-2xl"></div>
+
+      <div class="relative rotate-1 overflow-hidden rounded-[2rem] border border-white/20 bg-white p-3 shadow-2xl">
+        <img
+          src="https://images.unsplash.com/photo-1471943311424-646960669fbc?auto=format&fit=crop&w=1200&q=85"
+          alt="Bees and nature, representing the inspiration behind BUBUNYOG"
+          class="h-[320px] w-full rounded-2xl object-cover sm:h-[430px]"
+        >
+        <div class="absolute bottom-7 left-7 right-7 rounded-2xl bg-bubun-cream/95 p-4 text-bubun-navy shadow-lg">
+          <p class="handwritten text-2xl font-bold">Made with nature in mind ♡</p>
+          <p class="mt-1 text-xs font-semibold">THE BUBUNYOG PROJECT</p>
         </div>
       </div>
-    </section>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- RECIPE INTRODUCTION -->
+<section class="px-4 py-12 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-4xl text-center">
+    <p class="handwritten text-3xl font-bold text-bubun-amber">Welcome to our little kitchen!</p>
+    <h2 class="brand-font mt-2 text-3xl font-extrabold text-bubun-navy sm:text-4xl">
+      Before we begin...
+    </h2>
+    <p class="mx-auto mt-5 max-w-3xl leading-8 text-slate-600">
+      This guide presents the formulation and production procedure developed for our research, "Practical Usability and Consumer Acceptability of Locally Formulated Beeswax Food Wrap." Our goal is to make the process easier to understand and replicate for students and interested community members.
+    </p>
+  </div>
+
+  <div class="mx-auto mt-8 grid max-w-5xl gap-4 sm:grid-cols-3">
+    <div class="rounded-2xl border border-amber-100 bg-white p-5 text-center shadow-paper">
+      <i data-lucide="clock" class="mx-auto h-6 w-6 text-bubun-amber"></i>
+      <p class="mt-2 text-sm font-bold text-bubun-navy">Preparation</p>
+      <p class="mt-1 text-xs text-slate-500">Depends on your batch</p>
+    </div>
+    <div class="rounded-2xl border border-amber-100 bg-white p-5 text-center shadow-paper">
+      <i data-lucide="scissors" class="mx-auto h-6 w-6 text-bubun-amber"></i>
+      <p class="mt-2 text-sm font-bold text-bubun-navy">Difficulty</p>
+      <p class="mt-1 text-xs text-slate-500">Beginner-friendly with supervision</p>
+    </div>
+    <div class="rounded-2xl border border-amber-100 bg-white p-5 text-center shadow-paper">
+      <i data-lucide="beaker" class="mx-auto h-6 w-6 text-bubun-amber"></i>
+      <p class="mt-2 text-sm font-bold text-bubun-navy">Coating mixture</p>
+      <p class="mt-1 text-xs text-slate-500">80 grams total</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- INGREDIENTS -->
+<section id="ingredients" class="bg-bubun-cream px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+  <div class="mx-auto max-w-7xl">
+
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="text-xs font-extrabold uppercase tracking-[.22em] text-bubun-amber">Chapter one · The recipe</p>
+      <h2 class="brand-font mt-3 text-3xl font-extrabold text-bubun-navy sm:text-4xl">
+        Gather your ingredients.
+      </h2>
+      <p class="mt-4 leading-7 text-slate-600">
+        Three main ingredients make up our BUBUNYOG coating mixture. Measure each one carefully before beginning.
+      </p>
+    </div>
+
+    <div class="mx-auto mt-10 grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+      <!-- BEESWAX -->
+      <article class="recipe-card paper-card overflow-hidden rounded-3xl shadow-paper">
+        <div class="h-48 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&w=800&q=85" alt="Golden honey and beeswax-inspired ingredients" class="h-full w-full object-cover">
+        </div>
+        <div class="p-6">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-amber-800">Ingredient 01</span>
+            <i data-lucide="hexagon" class="h-5 w-5 text-bubun-amber"></i>
+          </div>
+          <h3 class="brand-font mt-3 text-2xl font-extrabold text-bubun-navy">Beeswax</h3>
+          <p class="handwritten mt-1 text-2xl font-bold text-bubun-amber">60 grams</p>
+          <p class="mt-3 text-sm leading-7 text-slate-600">
+            The primary coating material of our wrap. It contributes to the moisture-resistant properties and helps the wrap cling to itself and containers.
+          </p>
+          <p class="mt-4 border-t border-amber-200 pt-3 text-xs font-semibold text-slate-500">
+            Local source: Golden Clover Honey Bee Farm
+          </p>
+        </div>
+      </article>
+
+      <!-- COCONUT OIL -->
+      <article class="recipe-card paper-card overflow-hidden rounded-3xl shadow-paper">
+        <div class="h-48 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1546554137-f86b9593a222?auto=format&fit=crop&w=800&q=85" alt="Coconut oil and coconut ingredients" class="h-full w-full object-cover">
+        </div>
+        <div class="p-6">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-amber-800">Ingredient 02</span>
+            <i data-lucide="droplet" class="h-5 w-5 text-bubun-amber"></i>
+          </div>
+          <h3 class="brand-font mt-3 text-2xl font-extrabold text-bubun-navy">Virgin coconut oil</h3>
+          <p class="handwritten mt-1 text-2xl font-bold text-bubun-amber">10 grams</p>
+          <p class="mt-3 text-sm leading-7 text-slate-600">
+            Added in a smaller proportion to soften the coating and help maintain the wrap's pliability and flexibility.
+          </p>
+          <p class="mt-4 border-t border-amber-200 pt-3 text-xs font-semibold text-slate-500">
+            Source: PEP'D or other suitable supermarket coconut oil
+          </p>
+        </div>
+      </article>
+
+      <!-- PINE ROSIN -->
+      <article class="recipe-card paper-card overflow-hidden rounded-3xl shadow-paper">
+        <div class="h-48 overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1603905179139-9c5a8b7b3d70?auto=format&fit=crop&w=800&q=85" alt="Natural resin-inspired golden material" class="h-full w-full object-cover">
+        </div>
+        <div class="p-6">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-amber-800">Ingredient 03</span>
+            <i data-lucide="gem" class="h-5 w-5 text-bubun-amber"></i>
+          </div>
+          <h3 class="brand-font mt-3 text-2xl font-extrabold text-bubun-navy">Pine rosin</h3>
+          <p class="handwritten mt-1 text-2xl font-bold text-bubun-amber">10 grams</p>
+          <p class="mt-3 text-sm leading-7 text-slate-600">
+            Included in the formulation as part of the coating mixture. Use the same type and specification used in your experiment.
+          </p>
+          <p class="mt-4 border-t border-amber-200 pt-3 text-xs font-semibold text-slate-500">
+            Source: Local markets and suitable suppliers
+          </p>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- TOTAL FORMULATION -->
+    <div class="mx-auto mt-8 max-w-4xl rounded-3xl bg-bubun-navy p-6 text-white shadow-warm sm:p-8">
+      <div class="flex flex-col items-center justify-between gap-5 text-center sm:flex-row sm:text-left">
+        <div>
+          <p class="text-xs font-extrabold uppercase tracking-widest text-bubun-honey">The golden blend</p>
+          <h3 class="brand-font mt-2 text-2xl font-extrabold">Your complete formulation</h3>
+          <p class="mt-2 text-sm text-slate-300">The combined weight of all three coating ingredients.</p>
+        </div>
+        <div class="rounded-2xl bg-bubun-honey px-8 py-5 text-center text-bubun-navy">
+          <p class="handwritten text-5xl font-bold">80g</p>
+          <p class="text-xs font-extrabold uppercase tracking-widest">Total mixture</p>
+        </div>
+      </div>
+      <div class="mt-6 h-3 overflow-hidden rounded-full bg-white/15">
+        <div class="flex h-full">
+          <div style="width:75%" class="bg-bubun-honey"></div>
+          <div style="width:12.5%" class="bg-orange-300"></div>
+          <div style="width:12.5%" class="bg-amber-700"></div>
+        </div>
+      </div>
+      <div class="mt-3 flex flex-wrap justify-between gap-2 text-xs text-slate-300">
+        <span>75% Beeswax</span>
+        <span>12.5% Coconut oil</span>
+        <span>12.5% Pine rosin</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- FABRIC SIZES -->
+<section class="px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+  <div class="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2">
+
+    <div>
+      <p class="text-xs font-extrabold uppercase tracking-[.22em] text-bubun-amber">A little sizing guide</p>
+      <h2 class="brand-font mt-3 text-3xl font-extrabold text-bubun-navy sm:text-4xl">
+        Choose your wrap size.
+      </h2>
+      <p class="mt-5 leading-8 text-slate-600">
+        Use clean, plain cotton fabric. The fabric should be free from prints that may bleed when heated. Cut the material using scissors according to your preferred dimensions.
+      </p>
+
+      <div class="mt-6 space-y-3">
+        <div class="flex items-center justify-between rounded-2xl border border-amber-100 bg-white p-4">
+          <div>
+            <p class="font-extrabold text-bubun-navy">Small</p>
+            <p class="text-sm text-slate-500">6 × 6 inches</p>
+          </div>
+          <span class="handwritten text-2xl font-bold text-bubun-amber">17–18 pieces*</span>
+        </div>
+        <div class="flex items-center justify-between rounded-2xl border border-amber-100 bg-white p-4">
+          <div>
+            <p class="font-extrabold text-bubun-navy">Medium</p>
+            <p class="text-sm text-slate-500">9 × 9 inches</p>
+          </div>
+          <span class="handwritten text-2xl font-bold text-bubun-amber">8 pieces*</span>
+        </div>
+        <div class="flex items-center justify-between rounded-2xl border border-amber-100 bg-white p-4">
+          <div>
+            <p class="font-extrabold text-bubun-navy">Large</p>
+            <p class="text-sm text-slate-500">12 × 12 inches</p>
+          </div>
+          <span class="handwritten text-2xl font-bold text-bubun-amber">4 pieces*</span>
+        </div>
+      </div>
+
+      <p class="mt-3 text-xs leading-6 text-slate-500">
+        *Estimated yields stated in the research formulation table. Actual yield may vary depending on coating distribution and material handling.
+      </p>
+    </div>
+
+    <div class="paper-card rounded-3xl p-6 shadow-paper sm:p-8">
+      <p class="handwritten text-center text-3xl font-bold text-bubun-amber">A little preparation goes a long way!</p>
+      <div class="mt-6 grid grid-cols-2 gap-4">
+        <div class="rounded-2xl bg-white p-4 text-center">
+          <div class="mx-auto grid h-20 w-20 place-items-center rounded-xl bg-bubun-cream text-bubun-navy">
+            <i data-lucide="scissors" class="h-10 w-10"></i>
+          </div>
+          <p class="mt-3 text-sm font-bold text-bubun-navy">Cutting fabric</p>
+        </div>
+        <div class="rounded-2xl bg-white p-4 text-center">
+          <div class="mx-auto grid h-20 w-20 place-items-center rounded-xl bg-bubun-cream text-bubun-navy">
+            <i data-lucide="ruler" class="h-10 w-10"></i>
+          </div>
+          <p class="mt-3 text-sm font-bold text-bubun-navy">Measuring sizes</p>
+        </div>
+        <div class="rounded-2xl bg-white p-4 text-center">
+          <div class="mx-auto grid h-20 w-20 place-items-center rounded-xl bg-bubun-cream text-bubun-navy">
+            <i data-lucide="layers" class="h-10 w-10"></i>
+          </div>
+          <p class="mt-3 text-sm font-bold text-bubun-navy">Plain cotton</p>
+        </div>
+        <div class="rounded-2xl bg-white p-4 text-center">
+          <div class="mx-auto grid h-20 w-20 place-items-center rounded-xl bg-bubun-cream text-bubun-navy">
+            <i data-lucide="check-circle" class="h-10 w-10"></i>
+          </div>
+          <p class="mt-3 text-sm font-bold text-bubun-navy">Ready to coat</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- TOOLS CHECKLIST -->
+<section class="bg-bubun-cream px-4 py-16 sm:px-6 lg:px-8">
+  <div class="mx-auto grid max-w-6xl gap-10 md:grid-cols-2">
+
+    <div>
+      <p class="text-xs font-extrabold uppercase tracking-[.22em] text-bubun-amber">Chapter two · Preparation</p>
+      <h2 class="brand-font mt-3 text-3xl font-extrabold text-bubun-navy sm:text-4xl">
+        Get your tools ready.
+      </h2>
+      <p class="mt-4 leading-7 text-slate-600">
+        Before making the coating mixture, prepare the equipment needed for measuring, melting, applying, and spreading the ingredients.
+      </p>
+      <p class="handwritten mt-5 text-2xl font-bold text-bubun-amber">Tick them off as you go!</p>
+    </div>
+
+    <div class="rounded-3xl border border-amber-200 bg-white p-6 shadow-paper">
+      <div class="mb-5 flex items-center justify-between">
+        <h3 class="brand-font text-xl font-extrabold text-bubun-navy">My checklist</h3>
+        <span id="check-progress" class="rounded-full bg-bubun-cream px-3 py-1 text-xs font-bold text-bubun-navy">0 / 6 ready</span>
+      </div>
+
+      <div class="space-y-2">
+        <label class="check-item flex items-center gap-3 rounded-xl border border-amber-100 p-3">
+          <input type="checkbox" class="h-5 w-5 accent-amber-500">
+          <span class="text-sm font-semibold text-slate-700">Iron</span>
+        </label>
+        <label class="check-item flex items-center gap-3 rounded-xl border border-amber-100 p-3">
+          <input type="checkbox" class="h-5 w-5 accent-amber-500">
+          <span class="text-sm font-semibold text-slate-700">Scissors</span>
+        </label>
+        <label class="check-item flex items-center gap-3 rounded-xl border border-amber-100 p-3">
+          <input type="checkbox" class="h-5 w-5 accent-amber-500">
+          <span class="text-sm font-semibold text-slate-700">Heat-safe metal container or bowl</span>
+        </label>
+        <label class="check-item flex items-center gap-3 rounded-xl border border-amber-100 p-3">
+          <input type="checkbox" class="h-5 w-5 accent-amber-500">
+          <span class="text-sm font-semibold text-slate-700">Parchment paper</span>
+        </label>
+        <label class="check-item flex items-center gap-3 rounded-xl border border-amber-100 p-3">
+          <input type="checkbox" class="h-5 w-5 accent-amber-500">
+          <span class="text-sm font-semibold text-slate-700">Brush</span>
+        </label>
+        <label class="check-item flex items-center gap-3 rounded-xl border border-amber-100 p-3">
+          <input type="checkbox" class="h-5 w-5 accent-amber-500">
+          <span class="text-sm font-semibold text-slate-700">Clean cotton fabric</span>
+        </label>
+      </div>
+
+      <div class="mt-5 h-2 overflow-hidden rounded-full bg-slate-100">
+        <div id="check-bar" class="h-full rounded-full bg-bubun-amber transition-all" style="width:0%"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- SAFETY NOTE -->
+<section class="px-4 pt-14 sm:px-6 lg:px-8">
+  <div class="mx-auto flex max-w-6xl flex-col gap-4 rounded-3xl border border-amber-200 bg-[#FFF4D6] p-6 sm:flex-row sm:items-start sm:p-8">
+    <div class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-bubun-honey text-bubun-navy">
+      <i data-lucide="shield-alert" class="h-6 w-6"></i>
+    </div>
+    <div>
+      <h3 class="brand-font text-xl font-extrabold text-bubun-navy">A quick safety reminder</h3>
+      <p class="mt-2 text-sm leading-7 text-slate-700">
+        This process involves boiling water, heated wax, and a hot iron. Work in a well-ventilated area with adult supervision. Use heat-resistant equipment and protective handling tools. Keep melted wax away from direct flames and avoid overheating the mixture. Allow the finished fabric to cool completely before handling.
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- STEP BY STEP -->
+<section id="steps" class="px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+  <div class="mx-auto max-w-7xl">
+
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="text-xs font-extrabold uppercase tracking-[.22em] text-bubun-amber">Chapter three · The process</p>
+      <h2 class="brand-font mt-3 text-3xl font-extrabold text-bubun-navy sm:text-4xl">
+        Let's make the golden blend!
+      </h2>
+      <p class="mt-4 leading-8 text-slate-600">
+        Follow these seven steps based on the production procedure used in our research.
+      </p>
+    </div>
+
+    <div class="mx-auto mt-12 max-w-5xl space-y-8">
+
+      <!-- STEP 1 -->
+      <article class="overflow-hidden rounded-3xl border border-amber-100 bg-white shadow-paper">
+        <div class="grid md:grid-cols-5">
+          <div class="step-photo md:col-span-2">
+            <!-- Replace with your own photo: guide-step-1.jpg -->
+            <img src="https://images.unsplash.com/photo-1590736969955-71cc94901144?auto=format&fit=crop&w=900&q=85" alt="Fabric and scissors prepared for a craft project" loading="lazy">
+          </div>
+          <div class="p-6 sm:p-8 md:col-span-3">
+            <div class="flex items-center gap-3">
+              <span class="step-number">01</span>
+              <p class="text-xs font-extrabold uppercase tracking-widest text-bubun-amber">Prepare</p>
+            </div>
+            <h3 class="brand-font mt-5 text-2xl font-extrabold text-bubun-navy">Prepare your cotton fabric.</h3>
+            <p class="mt-4 text-sm leading-8 text-slate-600">
+              Gather all the necessary materials and tools. Prepare clean, plain cotton fabric and cut it into your desired dimensions using scissors.
+            </p>
+            <div class="mt-5 rounded-xl bg-bubun-cream p-4">
+              <p class="handwritten text-xl font-bold text-bubun-amber">Little reminder</p>
+              <p class="mt-1 text-sm leading-6 text-slate-600">Make sure the fabric is free from prints that may bleed when exposed to heat.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 2 -->
+      <article class="overflow-hidden rounded-3xl border border-amber-100 bg-white shadow-paper">
+        <div class="grid md:grid-cols-5">
+          <div class="step-photo md:col-span-2">
+            <!-- Replace with your own photo: guide-step-2.jpg -->
+            <img src="https://images.unsplash.com/photo-1587049352851-8d4e89133924?auto=format&fit=crop&w=900&q=85" alt="Golden beeswax ingredient" loading="lazy">
+          </div>
+          <div class="p-6 sm:p-8 md:col-span-3">
+            <div class="flex items-center gap-3">
+              <span class="step-number">02</span>
+              <p class="text-xs font-extrabold uppercase tracking-widest text-bubun-amber">Measure</p>
+            </div>
+            <h3 class="brand-font mt-5 text-2xl font-extrabold text-bubun-navy">Measure your ingredients.</h3>
+            <p class="mt-4 text-sm leading-8 text-slate-600">
+              Using a weighing scale, measure the ingredients according to the established BUBUNYOG formulation.
+            </p>
+            <div class="mt-5 grid grid-cols-3 gap-2 text-center">
+              <div class="rounded-xl bg-bubun-cream p-3">
+                <p class="text-xl font-extrabold text-bubun-navy">60g</p>
+                <p class="text-xs text-slate-600">Beeswax</p>
+              </div>
+              <div class="rounded-xl bg-bubun-cream p-3">
+                <p class="text-xl font-extrabold text-bubun-navy">10g</p>
+                <p class="text-xs text-slate-600">Coconut oil</p>
+              </div>
+              <div class="rounded-xl bg-bubun-cream p-3">
+                <p class="text-xl font-extrabold text-bubun-navy">10g</p>
+                <p class="text-xs text-slate-600">Pine rosin</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 3 -->
+      <article class="overflow-hidden rounded-3xl border border-amber-100 bg-white shadow-paper">
+        <div class="grid md:grid-cols-5">
+          <div class="step-photo md:col-span-2">
+            <!-- Replace with your own photo: guide-step-3.jpg -->
+            <img src="https://images.unsplash.com/photo-1603905179139-9c5a8b7b3d70?auto=format&fit=crop&w=900&q=85" alt="Natural resin and wax materials" loading="lazy">
+          </div>
+          <div class="p-6 sm:p-8 md:col-span-3">
+            <div class="flex items-center gap-3">
+              <span class="step-number">03</span>
+              <p class="text-xs font-extrabold uppercase tracking-widest text-bubun-amber">Melt</p>
+            </div>
+            <h3 class="brand-font mt-5 text-2xl font-extrabold text-bubun-navy">Create the golden blend.</h3>
+            <p class="mt-4 text-sm leading-8 text-slate-600">
+              Place the measured beeswax, virgin coconut oil, and pine rosin inside a heat-safe metal container. Place the container in boiling water using a double-boiler setup. Gently heat until all the ingredients have completely melted and combined into a uniform liquid mixture.
+            </p>
+            <div class="mt-5 rounded-xl bg-bubun-cream p-4">
+              <p class="handwritten text-xl font-bold text-bubun-amber">Our kitchen note</p>
+              <p class="mt-1 text-sm leading-6 text-slate-600">
+                Heat until fully melted. No specific melting temperature or duration was established in our research.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 4 -->
+      <article class="overflow-hidden rounded-3xl border border-amber-100 bg-white shadow-paper">
+        <div class="grid md:grid-cols-5">
+          <div class="step-photo md:col-span-2">
+            <!-- Replace with your own photo: guide-step-4.jpg -->
+            <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=85" alt="Materials arranged on a work surface" loading="lazy">
+          </div>
+          <div class="p-6 sm:p-8 md:col-span-3">
+            <div class="flex items-center gap-3">
+              <span class="step-number">04</span>
+              <p class="text-xs font-extrabold uppercase tracking-widest text-bubun-amber">Apply</p>
+            </div>
+            <h3 class="brand-font mt-5 text-2xl font-extrabold text-bubun-navy">Apply the coating mixture.</h3>
+            <p class="mt-4 text-sm leading-8 text-slate-600">
+              Place the cotton fabric between sheets of parchment paper. Using a brush, carefully apply the prepared coating mixture evenly across the fabric.
+            </p>
+            <div class="mt-5 rounded-xl bg-bubun-cream p-4">
+              <p class="handwritten text-xl font-bold text-bubun-amber">Take your time!</p>
+              <p class="mt-1 text-sm leading-6 text-slate-600">Try to distribute the coating throughout the fabric instead of concentrating it in one area.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 5 -->
+      <article class="overflow-hidden rounded-3xl border border-amber-100 bg-white shadow-paper">
+        <div class="grid md:grid-cols-5">
+          <div class="step-photo md:col-span-2">
+            <!-- Replace with your own photo: guide-step-5.jpg -->
+            <img src="https://images.unsplash.com/photo-1489274495757-95c7c837b101?auto=format&fit=crop&w=900&q=85" alt="Ironing and fabric preparation" loading="lazy">
+          </div>
+          <div class="p-6 sm:p-8 md:col-span-3">
+            <div class="flex items-center gap-3">
+              <span class="step-number">05</span>
+              <p class="text-xs font-extrabold uppercase tracking-widest text-bubun-amber">Spread</p>
+            </div>
+            <h3 class="brand-font mt-5 text-2xl font-extrabold text-bubun-navy">Spread the coating evenly.</h3>
+            <p class="mt-4 text-sm leading-8 text-slate-600">
+              Place the fabric between parchment paper and gently iron over the surface. Keep the iron moving to help distribute the coating evenly throughout the cotton fabric.
+            </p>
+            <div class="mt-5 rounded-xl border border-amber-200 bg-[#FFF4D6] p-4">
+              <p class="handwritten text-2xl font-bold text-bubun-amber">A note from our experiment!</p>
+              <p class="mt-1 text-sm leading-7 text-slate-700">
+                We used approximately setting 3 on our iron. However, iron settings vary between models. Adjust the heat as necessary to soften and spread the wax evenly without scorching the fabric. Start cautiously and follow the iron manufacturer's instructions.
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 6 -->
+      <article class="overflow-hidden rounded-3xl border border-amber-100 bg-white shadow-paper">
+        <div class="grid md:grid-cols-5">
+          <div class="step-photo md:col-span-2">
+            <!-- Replace with your own photo: guide-step-6.jpg -->
+            <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85" alt="Clean workspace for finishing the wrap" loading="lazy">
+          </div>
+          <div class="p-6 sm:p-8 md:col-span-3">
+            <div class="flex items-center gap-3">
+              <span class="step-number">06</span>
+              <p class="text-xs font-extrabold uppercase tracking-widest text-bubun-amber">Cool</p>
+            </div>
+            <h3 class="brand-font mt-5 text-2xl font-extrabold text-bubun-navy">Let your wrap cool and set.</h3>
+            <p class="mt-4 text-sm leading-8 text-slate-600">
+              Once the coating has been evenly distributed, allow the beeswax food wrap to cool until the coating has hardened and the material is ready for handling.
+            </p>
+            <div class="mt-5 rounded-xl bg-bubun-cream p-4">
+              <p class="handwritten text-xl font-bold text-bubun-amber">Almost there!</p>
+              <p class="mt-1 text-sm leading-6 text-slate-600">Avoid handling the wrap while the coating is still hot or soft.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- STEP 7 -->
+      <article class="overflow-hidden rounded-3xl border border-amber-100 bg-white shadow-paper">
+        <div class="grid md:grid-cols-5">
+          <div class="step-photo md:col-span-2">
+            <!-- Replace with your own photo: guide-step-7.jpg -->
+            <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85" alt="Finished food preparation and reusable storage" loading="lazy">
+          </div>
+          <div class="p-6 sm:p-8 md:col-span-3">
+            <div class="flex items-center gap-3">
+              <span class="step-number">07</span>
+              <p class="text-xs font-extrabold uppercase tracking-widest text-bubun-amber">Inspect</p>
+            </div>
+            <h3 class="brand-font mt-5 text-2xl font-extrabold text-bubun-navy">Inspect your finished wrap.</h3>
+            <p class="mt-4 text-sm leading-8 text-slate-600">
+              Check the finished beeswax food wrap to ensure that the coating is evenly distributed and the product is ready for handling and packaging.
+            </p>
+            <div class="mt-5 rounded-xl bg-bubun-cream p-4">
+              <p class="handwritten text-xl font-bold text-bubun-amber">And there you have it!</p>
+              <p class="mt-1 text-sm leading-6 text-slate-600">Your BUBUNYOG wrap is ready for the next stage: practical usability testing.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- RESEARCH CONNECTION -->
+<section class="bg-bubun-cream px-4 py-16 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-6xl">
+    <div class="grid items-center gap-10 md:grid-cols-2">
+      <div>
+        <p class="text-xs font-extrabold uppercase tracking-[.22em] text-bubun-amber">Chapter four · The research</p>
+        <h2 class="brand-font mt-3 text-3xl font-extrabold text-bubun-navy sm:text-4xl">
+          Making it is only the beginning.
+        </h2>
+        <p class="mt-5 leading-8 text-slate-600">
+          BUBUNYOG was developed as part of a student-led research project. After production, the wraps are evaluated to understand how well they perform in actual use.
+        </p>
+        <p class="mt-4 leading-8 text-slate-600">
+          Our research focuses on three practical characteristics and respondents' willingness to adopt the product for personal and commercial use.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <div class="flex items-center gap-4 rounded-2xl bg-white p-5 shadow-paper">
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-bubun-cream text-bubun-navy"><i data-lucide="move" class="h-6 w-6"></i></span>
+          <div>
+            <h3 class="font-extrabold text-bubun-navy">Pliability &amp; flexibility</h3>
+            <p class="mt-1 text-sm text-slate-500">Can it bend and adjust without difficulty?</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-4 rounded-2xl bg-white p-5 shadow-paper">
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-bubun-cream text-bubun-navy"><i data-lucide="hand" class="h-6 w-6"></i></span>
+          <div>
+            <h3 class="font-extrabold text-bubun-navy">Adhesion &amp; sealability</h3>
+            <p class="mt-1 text-sm text-slate-500">Can it cling to itself and cover containers?</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-4 rounded-2xl bg-white p-5 shadow-paper">
+          <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-bubun-cream text-bubun-navy"><i data-lucide="smile" class="h-6 w-6"></i></span>
+          <div>
+            <h3 class="font-extrabold text-bubun-navy">Ease of use &amp; handling</h3>
+            <p class="mt-1 text-sm text-slate-500">Is it manageable and convenient to use?</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- VIDEO SECTION -->
+<section id="video" class="px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+  <div class="mx-auto max-w-6xl">
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="text-xs font-extrabold uppercase tracking-[.22em] text-bubun-amber">See it in action</p>
+      <h2 class="brand-font mt-3 text-3xl font-extrabold text-bubun-navy sm:text-4xl">
+        Watch us make BUBUNYOG.
+      </h2>
+      <p class="mt-4 leading-7 text-slate-600">
+        Sometimes, the best way to learn is to see the process yourself. Our full production video is currently being edited. Come back soon!
+      </p>
+    </div>
+
+    <div class="video-placeholder relative mt-10 flex min-h-[280px] flex-col items-center justify-center overflow-hidden rounded-[2rem] px-6 py-16 text-center text-white shadow-warm sm:min-h-[430px]">
+
+      <div class="grid h-20 w-20 place-items-center rounded-full border border-white/40 bg-white/15 backdrop-blur-sm">
+        <i data-lucide="film" class="h-9 w-9 text-bubun-honey"></i>
+      </div>
+
+      <span class="mt-6 rounded-full bg-bubun-honey px-4 py-1.5 text-xs font-extrabold uppercase tracking-widest text-bubun-navy">
+        Coming soon
+      </span>
+
+      <h3 class="brand-font mt-5 text-2xl font-extrabold sm:text-4xl">
+        From ingredients to finished wrap.
+      </h3>
+      <p class="mt-3 max-w-xl text-sm leading-7 text-slate-200">
+        A complete visual walkthrough of our actual preparation and production process.
+      </p>
+
+      <!--
+        WHEN YOUR FULL VIDEO IS READY:
+        Replace this coming-soon content with:
+
+        <div class="aspect-video w-full">
+          <iframe
+            class="h-full w-full"
+            src="https://www.youtube-nocookie.com/embed/YOUR_VIDEO_ID?rel=0&playsinline=1"
+            title="BUBUNYOG Full Production Guide"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+      -->
+    </div>
+  </div>
+</section>
+
+
+<!-- USING AND CARING FOR THE WRAP -->
+<section class="bg-bubun-cream px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+  <div class="mx-auto max-w-6xl">
+
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="text-xs font-extrabold uppercase tracking-[.22em] text-bubun-amber">Chapter five · After the recipe</p>
+      <h2 class="brand-font mt-3 text-3xl font-extrabold text-bubun-navy sm:text-4xl">
+        Use it. Wash it. Reuse it.
+      </h2>
+      <p class="mt-4 leading-7 text-slate-600">
+        A reusable wrap needs proper care. Here are general care recommendations commonly given for beeswax food wraps. Follow any additional instructions established for your tested BUBUNYOG formulation.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+
+      <article class="rounded-3xl bg-white p-6 shadow-paper">
+        <div class="grid h-14 w-14 place-items-center rounded-2xl bg-bubun-cream text-bubun-navy">
+          <i data-lucide="hand" class="h-7 w-7"></i>
+        </div>
+        <h3 class="brand-font mt-5 text-xl font-extrabold text-bubun-navy">How to use</h3>
+        <ul class="mt-4 space-y-3 text-sm leading-7 text-slate-600">
+          <li>Use clean, dry hands to shape the wrap.</li>
+          <li>Use the warmth of your hands to help mold it around suitable food or a container.</li>
+          <li>Press the edges together to help the wrap hold its shape.</li>
+        </ul>
+      </article>
+
+      <article class="rounded-3xl bg-white p-6 shadow-paper">
+        <div class="grid h-14 w-14 place-items-center rounded-2xl bg-bubun-cream text-bubun-navy">
+          <i data-lucide="droplets" class="h-7 w-7"></i>
+        </div>
+        <h3 class="brand-font mt-5 text-xl font-extrabold text-bubun-navy">How to clean</h3>
+        <ul class="mt-4 space-y-3 text-sm leading-7 text-slate-600">
+          <li>Gently hand wash using cool water and mild dish soap.</li>
+          <li>Rinse away soap and food residue.</li>
+          <li>Allow the wrap to air dry completely before storing.</li>
+        </ul>
+      </article>
+
+      <article class="rounded-3xl bg-white p-6 shadow-paper">
+        <div class="grid h-14 w-14 place-items-center rounded-2xl bg-bubun-cream text-bubun-navy">
+          <i data-lucide="package" class="h-7 w-7"></i>
+        </div>
+        <h3 class="brand-font mt-5 text-xl font-extrabold text-bubun-navy">How to store</h3>
+        <ul class="mt-4 space-y-3 text-sm leading-7 text-slate-600">
+          <li>Make sure the wrap is completely dry.</li>
+          <li>Fold or roll it neatly.</li>
+          <li>Keep it in a cool, dry place away from direct heat and sunlight.</li>
+        </ul>
+      </article>
+
+    </div>
+
+    <div class="mt-7 rounded-3xl border border-amber-200 bg-[#FFF4D6] p-6 sm:p-8">
+      <div class="flex items-start gap-4">
+        <i data-lucide="alert-triangle" class="mt-1 h-6 w-6 shrink-0 text-amber-700"></i>
+        <div>
+          <h3 class="brand-font text-lg font-extrabold text-bubun-navy">Important: What to avoid</h3>
+          <p class="mt-2 text-sm leading-7 text-slate-700">
+            Do not use beeswax wraps for raw meat or fish. Avoid wrapping hot food or placing the wrap near direct heat. Do not microwave, oven-heat, or put the wrap in a dishwasher. Heat can soften or melt its coating, while unsuitable food contact can create hygiene concerns.
+          </p>
+          <p class="mt-3 text-xs leading-6 text-slate-600">
+            These are general beeswax-wrap care recommendations, not findings from the BUBUNYOG experiment. See
+            <a href="https://www.beeswrap.com/pages/faq" target="_blank" rel="noopener noreferrer" class="font-bold text-bubun-navy underline">Bee's Wrap care guidance</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- CLOSING -->
+<section class="px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+  <div class="mx-auto max-w-5xl overflow-hidden rounded-[2rem] bg-bubun-navy px-6 py-12 text-center text-white shadow-warm sm:px-12 sm:py-16">
+    <p class="handwritten text-3xl font-bold text-bubun-honey">And that's how we make it!</p>
+    <h2 class="brand-font mt-3 text-3xl font-extrabold sm:text-4xl">
+      Small wraps. Big impact.
+    </h2>
+    <p class="mx-auto mt-5 max-w-2xl leading-8 text-slate-200">
+      Every experiment is an opportunity to learn, improve, and discover better ways of caring for our shared environment. Thank you for being part of the BUBUNYOG journey.
+    </p>
+    <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+      <a href="products.html" class="rounded-full bg-bubun-honey px-6 py-3 font-extrabold text-bubun-navy hover:bg-white">
+        Explore our products
+      </a>
+      <a href="about.html" class="rounded-full border border-white/30 px-6 py-3 font-bold text-white hover:bg-white/10">
+        About BUBUNYOG
+      </a>
+    </div>
+  </div>
+</section>
+
 </main>
+
+
+<!-- FOOTER -->
 <footer class="bg-bubun-navy text-white">
-    <div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
-      <a href="index.html" class="flex items-center gap-3">
-        <img src="./logo.png" alt="BUBUNYOG bee logo" class="h-12 w-12 shrink-0 rounded-xl object-contain" />
-        <span><span class="brand-font block text-xl font-extrabold">BUBUNYOG</span><span class="text-sm text-slate-300">Building Unity for Nature, Youth &amp; Our Generation</span></span>
-      </a>
-      <div class="md:text-right"><p class="brand-font text-xl font-extrabold text-bubun-honey">Small Wraps, Big Impact.</p><p class="mt-2 text-sm text-slate-300">Growing sustainable habits, one community at a time.</p></div>
+  <div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+
+    <a href="index.html" class="flex items-center gap-3">
+      <img src="./logo.png" alt="BUBUNYOG logo" class="h-12 w-12 rounded-xl object-contain">
+      <span>
+        <span class="brand-font block text-xl font-extrabold">BUBUNYOG</span>
+        <span class="text-sm text-slate-300">Building Unity for Nature, Youth &amp; Our Generation</span>
+      </span>
+    </a>
+
+    <div class="md:text-right">
+      <p class="brand-font text-xl font-extrabold text-bubun-honey">Small Wraps, Big Impact.</p>
+      <p class="mt-2 text-sm text-slate-300">Growing sustainable habits, one community at a time.</p>
     </div>
-    <div class="border-t border-white/10 px-4 py-4 text-center text-xs text-slate-400">© <span id="year"></span> BUBUNYOG Student Sustainability Initiative. Made with care for our shared home.</div>
-  </footer>
+  </div>
+
+  <div class="border-t border-white/10 px-4 py-4 text-center text-xs text-slate-400">
+    © <span id="year"></span> BUBUNYOG Student Sustainability Initiative. Made with care for our shared home.
+  </div>
+</footer>
+
+
+<!-- JAVASCRIPT -->
 <script>
-    // Icons
-    if (window.lucide) lucide.createIcons();
+  // Footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Mobile navigation
-    const menuToggle = document.getElementById('menu-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
-    menuToggle.addEventListener('click', () => {
-      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-      menuToggle.setAttribute('aria-expanded', String(!isOpen));
-      menuToggle.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
-      mobileMenu.classList.toggle('hidden', isOpen);
-      menuToggle.innerHTML = isOpen ? '<i data-lucide="menu" class="h-5 w-5"></i>' : '<i data-lucide="x" class="h-5 w-5"></i>';
-      if (window.lucide) lucide.createIcons();
-    });
-    document.querySelectorAll('.mobile-link').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'Open navigation menu');
-        menuToggle.innerHTML = '<i data-lucide="menu" class="h-5 w-5"></i>';
-        if (window.lucide) lucide.createIcons();
-      });
-    });
+  // Lucide icons
+  if (window.lucide) {
+    lucide.createIcons();
+  }
 
-    // Accessible DIY tabs with Back / Next controls
-    const stepTabs = [...document.querySelectorAll('[data-step]')];
-    const stepPanels = stepTabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
-    const prevButton = document.getElementById('prev-step');
-    const nextButton = document.getElementById('next-step');
-    const stepCounter = document.getElementById('step-counter');
-    let currentStep = 0;
-    function showStep(index, focusTab = false) {
-      currentStep = Math.max(0, Math.min(stepTabs.length - 1, index));
-      stepTabs.forEach((tab, i) => {
-        const active = i === currentStep;
-        tab.setAttribute('aria-selected', String(active));
-        tab.tabIndex = active ? 0 : -1;
-        stepPanels[i].classList.toggle('hidden', !active);
-      });
-      prevButton.disabled = currentStep === 0;
-      nextButton.disabled = currentStep === stepTabs.length - 1;
-      nextButton.innerHTML = currentStep === stepTabs.length - 1
-        ? 'All steps viewed <i data-lucide="check" class="ml-1 inline h-4 w-4"></i>'
-        : 'Next step <i data-lucide="arrow-right" class="ml-1 inline h-4 w-4"></i>';
-      stepCounter.textContent = `Step ${currentStep + 1} of ${stepTabs.length}`;
-      if (focusTab) stepTabs[currentStep].focus();
-      if (window.lucide) lucide.createIcons();
+  // Mobile navigation
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  menuToggle.addEventListener('click', () => {
+    const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+
+    menuToggle.setAttribute('aria-expanded', String(!isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
+
+    mobileMenu.classList.toggle('hidden', isOpen);
+
+    menuToggle.innerHTML = isOpen
+      ? '<i data-lucide="menu" class="h-5 w-5"></i>'
+      : '<i data-lucide="x" class="h-5 w-5"></i>';
+
+    if (window.lucide) {
+      lucide.createIcons();
     }
-    stepTabs.forEach((tab, i) => {
-      tab.addEventListener('click', () => showStep(i));
-      tab.addEventListener('keydown', event => {
-        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
-          event.preventDefault(); showStep((i + 1) % stepTabs.length, true);
-        } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-          event.preventDefault(); showStep((i - 1 + stepTabs.length) % stepTabs.length, true);
-        } else if (event.key === 'Home') {
-          event.preventDefault(); showStep(0, true);
-        } else if (event.key === 'End') {
-          event.preventDefault(); showStep(stepTabs.length - 1, true);
-        }
-      });
-    });
-    prevButton.addEventListener('click', () => showStep(currentStep - 1));
-    nextButton.addEventListener('click', () => showStep(currentStep + 1));
+  });
 
-    // Contact form: creates a ready-to-send email; configure this address before publishing.
-    const contactForm = document.getElementById('contact-form');
-    const formStatus = document.getElementById('form-status');
-    contactForm.addEventListener('submit', event => {
-      event.preventDefault();
-      if (!contactForm.reportValidity()) return;
-      const data = new FormData(contactForm);
-      const subject = encodeURIComponent(`BUBUNYOG inquiry: ${data.get('topic')}`);
-      const body = encodeURIComponent(
-        `Name: ${data.get('name')}\nEmail: ${data.get('email')}\nTopic: ${data.get('topic')}\n\nMessage:\n${data.get('message')}`
-      );
-      // Replace this placeholder with the project's real contact email.
-      const contactEmail = 'your-project-email@example.com';
-      formStatus.classList.remove('hidden');
-      formStatus.textContent = 'Your email app should open with your message prepared. Replace the placeholder email address in the code with your project email before publishing.';
-      window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
-    });
+  // Close mobile navigation after clicking a link
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open navigation menu');
+      menuToggle.innerHTML = '<i data-lucide="menu" class="h-5 w-5"></i>';
 
-    // Reveal-on-scroll; content remains visible if IntersectionObserver is unavailable.
-    const revealItems = document.querySelectorAll('.reveal');
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
-      revealItems.forEach(item => observer.observe(item));
-    } else {
-      revealItems.forEach(item => item.classList.add('visible'));
-    }
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
-</body>
-</html>
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    });
+  });
+
+  // Interactive tools checklist
+  const checklist = document.querySelectorAll('.check-item input');
+  const progressText = document.getElementById('check-progress');
+  const progressBar = document.getElementById('check-bar');
+
+  function updateChecklist() {
+    const total = checklist.length;
+    const completed = [...checklist].filter(item => item.checked).length;
+    const percentage = (completed / total) * 100;
+
+    progressText.textContent = `${completed} / ${total} ready`;
+    progressBar.style.width = `${percentage}%`;
+  }
+
+  checklist.forEach(item => {
+    item.addEventListener('change', updateChecklist);
+  });
+
+  updateChecklist();
+</script>
 
 </body>
 </html>
+```
