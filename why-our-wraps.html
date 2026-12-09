@@ -10,10 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { theme: { extend: { colors: { bubun: { navy:'#1A1A40', blue:'#1F2937', honey:'#F9C74F', amber:'#F59E0B', cream:'#FFF9E9', pale:'#FFFDF6' } }, fontFamily: { sans:['DM Sans','sans-serif'] }, boxShadow: { warm:'0 18px 55px rgba(26,26,64,.10)' } } } };
-  </script>
+  
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     :root { --navy:#1A1A40; --honey:#F9C74F; --amber:#F59E0B; }
@@ -26,32 +23,33 @@
     .reason-card:hover { transform:translateY(-4px); box-shadow:0 18px 40px rgba(26,26,64,.1); }
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;}}
   </style>
+<link rel="stylesheet" href="why-our-wraps.css">
 </head>
 <body>
 <header class="sticky top-0 z-50 border-b border-bubun-navy/10 bg-bubun-pale/95 backdrop-blur-md">
   <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8" aria-label="Main navigation">
-    <a href="index.html" class="focus-ring flex items-center gap-2 rounded-lg">
+    <a href="./" class="focus-ring flex items-center gap-2 rounded-lg">
       <img src="./logo.png" alt="BUBUNYOG logo" class="h-11 w-11 rounded-xl object-contain">
       <span><span class="brand-font block text-lg font-extrabold text-bubun-navy sm:text-xl">BUBUNYOG</span><span class="hidden text-[10px] font-semibold text-slate-600 sm:block">Building Unity for Nature, Youth &amp; Our Generation</span></span>
     </a>
     <button id="menu-toggle" class="focus-ring flex h-11 w-11 items-center justify-center rounded-xl border border-bubun-navy/15 text-bubun-navy md:hidden" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu"><i data-lucide="menu" class="h-5 w-5"></i></button>
     <div class="hidden items-center gap-6 md:flex">
-      <a href="index.html" class="text-sm font-semibold text-slate-700 hover:text-bubun-amber">Home</a>
-      <a href="about.html" class="text-sm font-semibold text-slate-700 hover:text-bubun-amber">About Us</a>
-      <a href="products.html" class="text-sm font-semibold text-slate-700 hover:text-bubun-amber">Products</a>
-      <a href="guide.html" class="text-sm font-semibold text-slate-700 hover:text-bubun-amber">Guide</a>
-      <a href="why-our-wraps.html" aria-current="page" class="text-sm font-extrabold text-bubun-amber">Why our wraps?</a>
-      <a href="community.html" class="text-sm font-semibold text-slate-700 hover:text-bubun-amber">Community</a><a href="contact.html" class="rounded-full bg-bubun-navy px-5 py-2.5 text-sm font-bold text-white hover:bg-bubun-blue">Contact</a>
+      <a href="./" class="text-sm font-semibold text-slate-700 hover:text-bubun-amber">Home</a>
+      <a href="about" class="text-sm font-semibold text-slate-700 hover:text-bubun-amber">About Us</a>
+      <a href="products" class="text-sm font-semibold text-slate-700 hover:text-bubun-amber">Products</a>
+      <a href="guide" class="text-sm font-semibold text-slate-700 hover:text-bubun-amber">Guide</a>
+      <a href="why-our-wraps" aria-current="page" class="text-sm font-extrabold text-bubun-amber">Why our wraps?</a>
+      <a href="community" class="text-sm font-semibold text-slate-700 hover:text-bubun-amber">Community</a><a href="contact" class="rounded-full bg-bubun-navy px-5 py-2.5 text-sm font-bold text-white hover:bg-bubun-blue">Contact</a>
     </div>
   </nav>
   <div id="mobile-menu" class="hidden border-t border-bubun-navy/10 bg-white px-4 pb-4 pt-2 md:hidden">
     <div class="mx-auto grid max-w-7xl gap-1">
-      <a href="index.html" class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream">Home</a>
-      <a href="about.html" class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream">About Us</a>
-      <a href="products.html" class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream">Products</a>
-      <a href="guide.html" class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream">Guide</a>
-      <a href="why-our-wraps.html" aria-current="page" class="mobile-link rounded-lg bg-bubun-cream px-3 py-3 font-bold text-bubun-navy">Why our wraps?</a>
-      <a href="community.html" class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream">Community</a><a href="contact.html" class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream">Contact</a>
+      <a href="./" class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream">Home</a>
+      <a href="about" class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream">About Us</a>
+      <a href="products" class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream">Products</a>
+      <a href="guide" class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream">Guide</a>
+      <a href="why-our-wraps" aria-current="page" class="mobile-link rounded-lg bg-bubun-cream px-3 py-3 font-bold text-bubun-navy">Why our wraps?</a>
+      <a href="community" class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream">Community</a><a href="contact" class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream">Contact</a>
     </div>
   </div>
 </header>
@@ -164,7 +162,7 @@
         <h2 class="brand-font mt-3 text-3xl font-extrabold leading-tight text-bubun-navy sm:text-4xl">A local idea deserves local testing.</h2>
         <p class="mt-5 leading-8 text-slate-700">A product that works in one place may not behave the same way in another. Temperature and everyday conditions can affect how a wax-based wrap feels and performs. That is why our research focuses on a locally formulated option and its practical usability in our setting.</p>
         <p class="mt-4 leading-8 text-slate-700">Rather than assuming that one recipe is already ideal, we are examining the formulation and gathering feedback on how acceptable and useful the finished wrap may be to consumers.</p>
-        <a href="products.html" class="mt-7 inline-flex items-center gap-2 font-extrabold text-bubun-navy hover:text-bubun-amber">Explore our materials <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+        <a href="products" class="mt-7 inline-flex items-center gap-2 font-extrabold text-bubun-navy hover:text-bubun-amber">Explore our materials <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
       </div>
     </div>
   </section>
@@ -175,8 +173,8 @@
       <h2 class="brand-font mt-3 text-3xl font-extrabold sm:text-4xl">A project built on learning.</h2>
       <p class="mx-auto mt-5 max-w-3xl leading-8 text-slate-200">BUBUNYOG is a student-led sustainability initiative. Through this research, we aim to learn whether our beeswax and coconut-based food wrap can offer practical use and gain consumer acceptance. Our findings—not assumptions—will guide what we share about its performance.</p>
       <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-        <a href="guide.html" class="inline-flex items-center justify-center gap-2 rounded-full bg-bubun-honey px-6 py-3 font-extrabold text-bubun-navy hover:bg-white">See our guide <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
-        <a href="about.html" class="inline-flex items-center justify-center rounded-full border border-white/30 px-6 py-3 font-bold text-white hover:bg-white/10">Get to know BUBUNYOG</a>
+        <a href="guide" class="inline-flex items-center justify-center gap-2 rounded-full bg-bubun-honey px-6 py-3 font-extrabold text-bubun-navy hover:bg-white">See our guide <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+        <a href="about" class="inline-flex items-center justify-center rounded-full border border-white/30 px-6 py-3 font-bold text-white hover:bg-white/10">Get to know BUBUNYOG</a>
       </div>
     </div>
   </section>
@@ -185,7 +183,7 @@
 <footer class="bg-bubun-navy text-white">
   <div class="section-rule"></div>
   <div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
-    <a href="index.html" class="flex items-center gap-3"><img src="./logo.png" alt="BUBUNYOG logo" class="h-12 w-12 rounded-xl object-contain"><span><span class="brand-font block text-xl font-extrabold">BUBUNYOG</span><span class="text-sm text-slate-300">Building Unity for Nature, Youth &amp; Our Generation</span></span></a>
+    <a href="./" class="flex items-center gap-3"><img src="./logo.png" alt="BUBUNYOG logo" class="h-12 w-12 rounded-xl object-contain"><span><span class="brand-font block text-xl font-extrabold">BUBUNYOG</span><span class="text-sm text-slate-300">Building Unity for Nature, Youth &amp; Our Generation</span></span></a>
     <div class="md:text-right"><p class="brand-font text-xl font-extrabold text-bubun-honey">Small Wraps, Big Impact.</p><p class="mt-2 text-sm text-slate-300">Growing sustainable habits, one community at a time.</p></div>
   </div>
   <div class="border-t border-white/10 px-4 py-4 text-center text-xs text-slate-400">© <span id="year"></span> BUBUNYOG Student Sustainability Initiative. Made with care for our shared home.</div>

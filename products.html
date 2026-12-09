@@ -16,31 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            bubun: {
-              navy: '#1A1A40',
-              blue: '#1F2937',
-              honey: '#F9C74F',
-              amber: '#F59E0B',
-              cream: '#FFF9E9',
-              pale: '#FFFDF6'
-            }
-          },
-          fontFamily: {
-            sans: ['DM Sans', 'sans-serif']
-          },
-          boxShadow: {
-            warm: '0 18px 55px rgba(26, 26, 64, 0.10)'
-          }
-        }
-      }
-    };
-  </script>
+  
 
   <!-- Leaflet Map -->
   <link
@@ -148,6 +124,7 @@
       }
     }
   </style>
+<link rel="stylesheet" href="products.css">
 </head>
 
 <body>
@@ -156,7 +133,7 @@
   <header class="sticky top-0 z-50 border-b border-bubun-navy/10 bg-bubun-pale/95 backdrop-blur-md">
     <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
 
-      <a href="index.html" class="focus-ring flex items-center gap-2 rounded-lg">
+      <a href="./" class="focus-ring flex items-center gap-2 rounded-lg">
         <img src="./logo.png" alt="BUBUNYOG logo" class="h-11 w-11 rounded-xl object-contain">
         <span>
           <span class="brand-font block text-lg font-extrabold text-bubun-navy sm:text-xl">BUBUNYOG</span>
@@ -176,23 +153,23 @@
       </button>
 
       <div class="hidden items-center gap-6 md:flex">
-        <a href="index.html" class="text-sm font-semibold text-slate-700 hover:text-bubun-amber">Home</a>
-        <a href="about.html" class="text-sm font-semibold text-slate-700 hover:text-bubun-amber">About Us</a>
-        <a href="products.html" class="text-sm font-extrabold text-bubun-amber">Products</a>
-        <a href="guide.html" class="text-sm font-semibold text-slate-700 hover:text-bubun-amber">Guide</a>
-        <a href="why-our-wraps.html" class="text-sm font-semibold text-slate-700 hover:text-bubun-amber">Why our wraps>?</a>
-        <a href="community.html" class="text-sm font-semibold text-slate-700 hover:text-bubun-amber">Community</a><a href="contact.html" class="rounded-full bg-bubun-navy px-5 py-2.5 text-sm font-bold text-white hover:bg-bubun-blue">Contact</a>
+        <a href="./" class="text-sm font-semibold text-slate-700 hover:text-bubun-amber">Home</a>
+        <a href="about" class="text-sm font-semibold text-slate-700 hover:text-bubun-amber">About Us</a>
+        <a href="products" class="text-sm font-extrabold text-bubun-amber">Products</a>
+        <a href="guide" class="text-sm font-semibold text-slate-700 hover:text-bubun-amber">Guide</a>
+        <a href="why-our-wraps" class="text-sm font-semibold text-slate-700 hover:text-bubun-amber">Why our wraps>?</a>
+        <a href="community" class="text-sm font-semibold text-slate-700 hover:text-bubun-amber">Community</a><a href="contact" class="rounded-full bg-bubun-navy px-5 py-2.5 text-sm font-bold text-white hover:bg-bubun-blue">Contact</a>
       </div>
     </nav>
 
     <div id="mobile-menu" class="hidden border-t border-bubun-navy/10 bg-white px-4 pb-4 pt-2 md:hidden">
       <div class="mx-auto grid max-w-7xl gap-1">
-        <a href="index.html" class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream">Home</a>
-        <a href="about.html" class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream">About Us</a>
-        <a href="products.html" class="mobile-link rounded-lg bg-bubun-cream px-3 py-3 font-bold text-bubun-navy">Products</a>
-        <a href="guide.html" class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream">Guide</a>
-        <a href="why-our-wraps.html" class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream">Why our wraps?</a>
-        <a href="community.html" class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream">Community</a><a href="contact.html" class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream">Contact</a>
+        <a href="./" class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream">Home</a>
+        <a href="about" class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream">About Us</a>
+        <a href="products" class="mobile-link rounded-lg bg-bubun-cream px-3 py-3 font-bold text-bubun-navy">Products</a>
+        <a href="guide" class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream">Guide</a>
+        <a href="why-our-wraps" class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream">Why our wraps?</a>
+        <a href="community" class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream">Community</a><a href="contact" class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream">Contact</a>
       </div>
     </div>
   </header>
@@ -592,7 +569,7 @@
         </p>
 
         <a
-          href="guide.html"
+          href="guide"
           class="mt-8 inline-flex items-center gap-2 rounded-full bg-bubun-honey px-6 py-3 font-extrabold text-bubun-navy transition hover:bg-white">
           Explore the Guide
           <i data-lucide="arrow-right" class="h-4 w-4"></i>
@@ -608,7 +585,7 @@
   <footer class="bg-bubun-navy text-white">
     <div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
 
-      <a href="index.html" class="flex items-center gap-3">
+      <a href="./" class="flex items-center gap-3">
         <img src="./logo.png" alt="BUBUNYOG logo" class="h-12 w-12 rounded-xl object-contain">
 
         <span>

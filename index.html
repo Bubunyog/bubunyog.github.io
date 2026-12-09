@@ -7,32 +7,7 @@
   <meta name="description" content="BUBUNYOG is a student-led research initiative evaluating the practical usability and consumer acceptability of locally formulated beeswax food wrap, inspired by Batangas bee farms." />
 <link rel="icon" type="image/png" href="logo.png">
   <title>Home | BUBUNYOG | Small Wraps, Big Impact</title>
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            bubun: {
-              navy: '#1A1A40',
-              blue: '#1F2937',
-              honey: '#F9C74F',
-              amber: '#F59E0B',
-              cream: '#FFF9E9',
-              pale: '#FFFDF6'
-            }
-          },
-          fontFamily: {
-            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif']
-          },
-          boxShadow: {
-            warm: '0 18px 55px rgba(26, 26, 64, 0.12)'
-          }
-        }
-      }
-    };
-  </script>
+  
   <link rel="preconnect" ="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -74,11 +49,12 @@
       .reveal { opacity: 1; transform: none; }
     }
   </style>
+<link rel="stylesheet" href="index.css">
 </head>
 <body>
 <header class="sticky top-0 z-50 border-b border-bubun-navy/10 bg-bubun-pale/95 backdrop-blur-md">
     <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8" aria-label="Main navigation">
-      <a href="index.html" class="focus-ring flex min-w-0 items-center gap-2 rounded-lg" aria-label="BUBUNYOG home">
+      <a href="./" class="focus-ring flex min-w-0 items-center gap-2 rounded-lg" aria-label="BUBUNYOG home">
         <img src="./logo.png" alt="BUBUNYOG bee logo" class="h-11 w-11 shrink-0 rounded-xl object-contain" />
         <span class="min-w-0">
           <span class="brand-font block text-lg font-extrabold leading-tight tracking-tight text-bubun-navy sm:text-xl">BUBUNYOG</span>
@@ -89,22 +65,22 @@
         <i data-lucide="menu" class="h-5 w-5"></i>
       </button>
       <div class="hidden items-center gap-6 md:flex">
-        <a class="nav-link text-sm font-semibold text-slate-700 hover:text-bubun-amber" href="index.html">Home</a>
-        <a class="nav-link text-sm font-semibold text-slate-700 hover:text-bubun-amber" href="about.html">About Us</a>
-        <a class="nav-link text-sm font-semibold text-slate-700 hover:text-bubun-amber" href="products.html">Products</a>
-        <a class="nav-link text-sm font-semibold text-slate-700 hover:text-bubun-amber" href="guide.html">Guide</a>
-        <a class="nav-link text-sm font-semibold text-slate-700 hover:text-bubun-amber" href="why-our-wraps.html">Why our wraps?</a>
-        <a class="text-sm font-semibold text-slate-700 hover:text-bubun-amber" href="community.html">Community</a><a class="rounded-full bg-bubun-navy px-5 py-2.5 text-sm font-bold text-white transition hover:bg-bubun-blue focus-ring" href="contact.html">Contact</a>
+        <a class="nav-link text-sm font-semibold text-slate-700 hover:text-bubun-amber" href="./">Home</a>
+        <a class="nav-link text-sm font-semibold text-slate-700 hover:text-bubun-amber" href="about">About Us</a>
+        <a class="nav-link text-sm font-semibold text-slate-700 hover:text-bubun-amber" href="products">Products</a>
+        <a class="nav-link text-sm font-semibold text-slate-700 hover:text-bubun-amber" href="guide">Guide</a>
+        <a class="nav-link text-sm font-semibold text-slate-700 hover:text-bubun-amber" href="why-our-wraps">Why our wraps?</a>
+        <a class="text-sm font-semibold text-slate-700 hover:text-bubun-amber" href="community">Community</a><a class="rounded-full bg-bubun-navy px-5 py-2.5 text-sm font-bold text-white transition hover:bg-bubun-blue focus-ring" href="contact">Contact</a>
       </div>
     </nav>
     <div id="mobile-menu" class="hidden border-t border-bubun-navy/10 bg-white px-4 pb-4 pt-2 md:hidden">
       <div class="mx-auto grid max-w-7xl gap-1">
-        <a class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream" href="index.html">Home</a>
-        <a class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream" href="about.html">About Us</a>
-        <a class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream" href="products.html">Products</a>
-        <a class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream" href="guide.html">Guide</a>
-        <a class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream" href="why-our-wraps.html">Why our wraps?</a>
-        <a class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream" href="community.html">Community</a><a class="mobile-link rounded-lg bg-bubun-honey px-3 py-3 font-bold text-bubun-navy" href="contact.html">Contact</a>
+        <a class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream" href="./">Home</a>
+        <a class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream" href="about">About Us</a>
+        <a class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream" href="products">Products</a>
+        <a class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream" href="guide">Guide</a>
+        <a class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream" href="why-our-wraps">Why our wraps?</a>
+        <a class="mobile-link rounded-lg px-3 py-3 font-semibold hover:bg-bubun-cream" href="community">Community</a><a class="mobile-link rounded-lg bg-bubun-honey px-3 py-3 font-bold text-bubun-navy" href="contact">Contact</a>
       </div>
     </div>
   </header>
@@ -139,12 +115,12 @@
       </p>
 
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-        <a href="about.html"
+        <a href="about"
            class="inline-flex items-center justify-center rounded-full bg-[#FFD75E] px-7 py-3.5 font-extrabold text-[#191936] transition hover:-translate-y-1 hover:bg-yellow-300">
           Discover Our Story →
         </a>
 
-        <a href="products.html"
+        <a href="products"
            class="inline-flex items-center justify-center rounded-full border border-white/40 px-7 py-3.5 font-bold text-white transition hover:bg-white/10">
           Explore Products
         </a>
@@ -200,7 +176,7 @@
     <div class="mt-10 grid gap-6 md:grid-cols-3">
 
       <!-- ABOUT -->
-      <a href="about.html"
+      <a href="about"
          class="group overflow-hidden rounded-3xl border border-amber-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
         <img
           src="photo_two.jpg"
@@ -222,7 +198,7 @@
       </a>
 
       <!-- PRODUCTS -->
-      <a href="products.html"
+      <a href="products"
          class="group overflow-hidden rounded-3xl border border-amber-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
         <img
           src="photo_three.jpg"
@@ -244,7 +220,7 @@
       </a>
 
       <!-- GUIDE -->
-      <a href="guide.html"
+      <a href="guide"
          class="group overflow-hidden rounded-3xl border border-amber-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
         <img
           src="photo_four.jpg"
@@ -281,7 +257,7 @@
       BUBUNYOG shares our journey of investigating beeswax food wraps and
       celebrating the bee-growing community of Batangas.
     </p>
-    <a href="about.html"
+    <a href="about"
        class="mt-6 inline-flex rounded-full bg-[#191936] px-6 py-3 font-bold text-white transition hover:bg-slate-700">
       Read About Our Project
     </a>
@@ -295,9 +271,9 @@
       <p class="mt-4 leading-7 text-slate-600">Learn about our research, discover Batangas bee farms and bee-derived products, or follow our product guide as it develops.</p>
     </div>
     <div class="mt-8 grid gap-5 md:grid-cols-3">
-      <a href="about.html" class="group rounded-3xl border border-amber-100 bg-bubun-cream p-6 transition hover:-translate-y-1 hover:shadow-warm"><span class="grid h-11 w-11 place-items-center rounded-xl bg-bubun-honey text-bubun-navy"><i data-lucide="book-open" class="h-5 w-5"></i></span><h3 class="brand-font mt-4 text-xl font-extrabold text-bubun-navy">About Us</h3><p class="mt-2 text-sm leading-6 text-slate-600">How our research began, what we are testing, and what we hope to contribute.</p><span class="mt-4 inline-flex items-center gap-2 text-sm font-extrabold text-bubun-navy">Our story <i data-lucide="arrow-right" class="h-4 w-4"></i></span></a>
-      <a href="products.html" class="group rounded-3xl border border-amber-100 bg-bubun-cream p-6 transition hover:-translate-y-1 hover:shadow-warm"><span class="grid h-11 w-11 place-items-center rounded-xl bg-bubun-honey text-bubun-navy"><i data-lucide="flower-2" class="h-5 w-5"></i></span><h3 class="brand-font mt-4 text-xl font-extrabold text-bubun-navy">Products</h3><p class="mt-2 text-sm leading-6 text-slate-600">Explore beeswax, local bee products, and apiaries around Batangas.</p><span class="mt-4 inline-flex items-center gap-2 text-sm font-extrabold text-bubun-navy">Discover local sources <i data-lucide="arrow-right" class="h-4 w-4"></i></span></a>
-      <a href="guide.html" class="group rounded-3xl border border-amber-100 bg-bubun-cream p-6 transition hover:-translate-y-1 hover:shadow-warm"><span class="grid h-11 w-11 place-items-center rounded-xl bg-bubun-honey text-bubun-navy"><i data-lucide="clipboard-list" class="h-5 w-5"></i></span><h3 class="brand-font mt-4 text-xl font-extrabold text-bubun-navy">Product Guide</h3><p class="mt-2 text-sm leading-6 text-slate-600">A work in progress documenting our experiment, photos, measurements, and video.</p><span class="mt-4 inline-flex items-center gap-2 text-sm font-extrabold text-bubun-navy">See the guide <i data-lucide="arrow-right" class="h-4 w-4"></i></span></a>
+      <a href="about" class="group rounded-3xl border border-amber-100 bg-bubun-cream p-6 transition hover:-translate-y-1 hover:shadow-warm"><span class="grid h-11 w-11 place-items-center rounded-xl bg-bubun-honey text-bubun-navy"><i data-lucide="book-open" class="h-5 w-5"></i></span><h3 class="brand-font mt-4 text-xl font-extrabold text-bubun-navy">About Us</h3><p class="mt-2 text-sm leading-6 text-slate-600">How our research began, what we are testing, and what we hope to contribute.</p><span class="mt-4 inline-flex items-center gap-2 text-sm font-extrabold text-bubun-navy">Our story <i data-lucide="arrow-right" class="h-4 w-4"></i></span></a>
+      <a href="products" class="group rounded-3xl border border-amber-100 bg-bubun-cream p-6 transition hover:-translate-y-1 hover:shadow-warm"><span class="grid h-11 w-11 place-items-center rounded-xl bg-bubun-honey text-bubun-navy"><i data-lucide="flower-2" class="h-5 w-5"></i></span><h3 class="brand-font mt-4 text-xl font-extrabold text-bubun-navy">Products</h3><p class="mt-2 text-sm leading-6 text-slate-600">Explore beeswax, local bee products, and apiaries around Batangas.</p><span class="mt-4 inline-flex items-center gap-2 text-sm font-extrabold text-bubun-navy">Discover local sources <i data-lucide="arrow-right" class="h-4 w-4"></i></span></a>
+      <a href="guide" class="group rounded-3xl border border-amber-100 bg-bubun-cream p-6 transition hover:-translate-y-1 hover:shadow-warm"><span class="grid h-11 w-11 place-items-center rounded-xl bg-bubun-honey text-bubun-navy"><i data-lucide="clipboard-list" class="h-5 w-5"></i></span><h3 class="brand-font mt-4 text-xl font-extrabold text-bubun-navy">Product Guide</h3><p class="mt-2 text-sm leading-6 text-slate-600">A work in progress documenting our experiment, photos, measurements, and video.</p><span class="mt-4 inline-flex items-center gap-2 text-sm font-extrabold text-bubun-navy">See the guide <i data-lucide="arrow-right" class="h-4 w-4"></i></span></a>
     </div>
   </div>
 </section>
@@ -305,7 +281,7 @@
 </main>
 <footer class="bg-bubun-navy text-white">
     <div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-10 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
-      <a href="index.html" class="flex items-center gap-3">
+      <a href="./" class="flex items-center gap-3">
         <img src="./logo.png" alt="BUBUNYOG bee logo" class="h-12 w-12 shrink-0 rounded-xl object-contain" />
         <span><span class="brand-font block text-xl font-extrabold">BUBUNYOG</span><span class="text-sm text-slate-300">Building Unity for Nature, Youth &amp; Our Generation</span></span>
       </a>
