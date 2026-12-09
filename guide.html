@@ -133,6 +133,26 @@
 #guide-tabs button{padding:8px 16px;border-radius:999px;border:1px solid #1A1A40;font-weight:700;color:#1A1A40}
 #guide-tabs button[aria-pressed="true"]{background:#1A1A40;color:#fff}
 main [data-tab][hidden]{display:none}
+.g-panel{max-width:1000px;margin:0 auto;padding:40px 16px;text-align:center}
+.g-panel h2{font-size:2rem;font-weight:800;color:#1A1A40}
+.g-sub{margin-top:8px;color:#555}
+.g-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:28px}
+.g-card{background:#fff;border:1px solid #eadbbe;border-top:6px solid #F9C74F;border-radius:20px;padding:24px;box-shadow:0 10px 25px rgba(26,26,64,.07)}
+.g-icon{display:grid;place-items:center;width:72px;height:72px;margin:0 auto 14px;border-radius:50%;background:#1A1A40;color:#F9C74F}
+.g-icon svg{width:34px;height:34px}
+.g-card small{font-weight:700;color:#b45309}
+.g-card h3{font-size:1.4rem;font-weight:800;color:#1A1A40}
+.g-card p{margin-top:8px;line-height:1.6}
+.g-avoid{margin-top:24px;background:#fff1e6;border-radius:20px;padding:18px}
+.g-avoid h3{font-weight:800;color:#9a3412}
+.g-avoid ul{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px}
+.g-avoid li{display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:8px 14px;font-weight:600}
+.g-avoid svg{width:18px;height:18px;color:#c2410c}
+.g-note{margin-top:14px;font-size:.75rem;color:#666}
+.g-note a{text-decoration:underline}
+#step-controls{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:20px}
+#step-controls button{padding:10px 22px;border-radius:999px;background:#1A1A40;color:#fff;font-weight:700}
+#step-controls button:disabled{opacity:.35}
 </style>
 </head>
 
@@ -379,7 +399,7 @@ main [data-tab][hidden]{display:none}
 
 <!-- FABRIC SIZES -->
 <section data-tab="prep" class="px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-  <div class="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2">
+  <div class="mx-auto max-w-3xl">
 
     <div>
       <p class="text-xs font-extrabold uppercase tracking-[.22em] text-bubun-amber">A little sizing guide</p>
@@ -419,38 +439,12 @@ main [data-tab][hidden]{display:none}
       </p>
     </div>
 
-    <div class="paper-card rounded-3xl p-6 shadow-paper sm:p-8">
-      <p class="handwritten text-center text-3xl font-bold text-bubun-amber">A little preparation goes a long way!</p>
-      <div class="mt-6 grid grid-cols-2 gap-4">
-        <div class="rounded-2xl bg-white p-4 text-center">
-          <div class="mx-auto grid h-20 w-20 place-items-center rounded-xl bg-bubun-cream text-bubun-navy">
-            <i data-lucide="scissors" class="h-10 w-10"></i>
-          </div>
-          <p class="mt-3 text-sm font-bold text-bubun-navy">Cutting fabric</p>
-        </div>
-        <div class="rounded-2xl bg-white p-4 text-center">
-          <div class="mx-auto grid h-20 w-20 place-items-center rounded-xl bg-bubun-cream text-bubun-navy">
-            <i data-lucide="ruler" class="h-10 w-10"></i>
-          </div>
-          <p class="mt-3 text-sm font-bold text-bubun-navy">Measuring sizes</p>
-        </div>
-        <div class="rounded-2xl bg-white p-4 text-center">
-          <div class="mx-auto grid h-20 w-20 place-items-center rounded-xl bg-bubun-cream text-bubun-navy">
-            <i data-lucide="layers" class="h-10 w-10"></i>
-          </div>
-          <p class="mt-3 text-sm font-bold text-bubun-navy">Plain cotton</p>
-        </div>
-        <div class="rounded-2xl bg-white p-4 text-center">
-          <div class="mx-auto grid h-20 w-20 place-items-center rounded-xl bg-bubun-cream text-bubun-navy">
-            <i data-lucide="check-circle" class="h-10 w-10"></i>
-          </div>
-          <p class="mt-3 text-sm font-bold text-bubun-navy">Ready to coat</p>
-        </div>
-      </div>
-    </div>
-
+    
   </div>
 </section>
+
+
+
 
 
 <!-- TOOLS CHECKLIST -->
@@ -774,79 +768,19 @@ main [data-tab][hidden]{display:none}
 </section>
 
 
-<!-- USING AND CARING FOR THE WRAP -->
-<section data-tab="use care" class="bg-bubun-cream px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-  <div class="mx-auto max-w-6xl">
-
-    <div class="mx-auto max-w-3xl text-center">
-      <p class="text-xs font-extrabold uppercase tracking-[.22em] text-bubun-amber">Chapter five · After the recipe</p>
-      <h2 class="brand-font mt-3 text-3xl font-extrabold text-bubun-navy sm:text-4xl">
-        Use it. Wash it. Reuse it.
-      </h2>
-      <p class="mt-4 leading-7 text-slate-600">
-        A reusable wrap needs proper care. Here are general care recommendations commonly given for beeswax food wraps. Follow any additional instructions established for your tested BUBUNYOG formulation.
-      </p>
-    </div>
-
-    <div class="mt-10 grid gap-5 md:grid-cols-3">
-
-      <article data-tab="use" class="rounded-3xl bg-white p-6 shadow-paper">
-        <div class="grid h-14 w-14 place-items-center rounded-2xl bg-bubun-cream text-bubun-navy">
-          <i data-lucide="hand" class="h-7 w-7"></i>
-        </div>
-        <h3 class="brand-font mt-5 text-xl font-extrabold text-bubun-navy">How to use</h3>
-        <ul class="mt-4 space-y-3 text-sm leading-7 text-slate-600">
-          <li>Use clean, dry hands to shape the wrap.</li>
-          <li>Use the warmth of your hands to help mold it around suitable food or a container.</li>
-          <li>Press the edges together to help the wrap hold its shape.</li>
-        </ul>
-      </article>
-
-      <article data-tab="care" class="rounded-3xl bg-white p-6 shadow-paper">
-        <div class="grid h-14 w-14 place-items-center rounded-2xl bg-bubun-cream text-bubun-navy">
-          <i data-lucide="droplets" class="h-7 w-7"></i>
-        </div>
-        <h3 class="brand-font mt-5 text-xl font-extrabold text-bubun-navy">How to clean</h3>
-        <ul class="mt-4 space-y-3 text-sm leading-7 text-slate-600">
-          <li>Gently hand wash using cool water and mild dish soap.</li>
-          <li>Rinse away soap and food residue.</li>
-          <li>Allow the wrap to air dry completely before storing.</li>
-        </ul>
-      </article>
-
-      <article data-tab="care" class="rounded-3xl bg-white p-6 shadow-paper">
-        <div class="grid h-14 w-14 place-items-center rounded-2xl bg-bubun-cream text-bubun-navy">
-          <i data-lucide="package" class="h-7 w-7"></i>
-        </div>
-        <h3 class="brand-font mt-5 text-xl font-extrabold text-bubun-navy">How to store</h3>
-        <ul class="mt-4 space-y-3 text-sm leading-7 text-slate-600">
-          <li>Make sure the wrap is completely dry.</li>
-          <li>Fold or roll it neatly.</li>
-          <li>Keep it in a cool, dry place away from direct heat and sunlight.</li>
-        </ul>
-      </article>
-
-    </div>
-
-    <div class="mt-7 rounded-3xl border border-amber-200 bg-[#FFF4D6] p-6 sm:p-8">
-      <div class="flex items-start gap-4">
-        <i data-lucide="alert-triangle" class="mt-1 h-6 w-6 shrink-0 text-amber-700"></i>
-        <div>
-          <h3 class="brand-font text-lg font-extrabold text-bubun-navy">Important: What to avoid</h3>
-          <p class="mt-2 text-sm leading-7 text-slate-700">
-            Do not use beeswax wraps for raw meat or fish. Avoid wrapping hot food or placing the wrap near direct heat. Do not microwave, oven-heat, or put the wrap in a dishwasher. Heat can soften or melt its coating, while unsuitable food contact can create hygiene concerns.
-          </p>
-          <p class="mt-3 text-xs leading-6 text-slate-600">
-            These are general beeswax-wrap care recommendations, not findings from the BUBUNYOG experiment. See
-            <a href="https://www.beeswrap.com/pages/faq" target="_blank" rel="noopener noreferrer" class="font-bold text-bubun-navy underline">Bee's Wrap care guidance</a>.
-          </p>
-        </div>
-      </div>
-    </div>
-
-  </div>
+<!-- USING AND CARING (two panels) -->
+<section data-tab="use" class="g-panel">
+  <h2>Wrap it in three moves</h2><p class="g-sub">Clean hands and a little warmth are all you need.</p>
+  <ol class="g-grid"><li class="g-card"><span class="g-icon"><i data-lucide="hand"></i></span><small>STEP 1</small><h3>Shape</h3><p>Use clean, dry hands to shape the wrap.</p></li><li class="g-card"><span class="g-icon"><i data-lucide="thermometer-sun"></i></span><small>STEP 2</small><h3>Warm</h3><p>Let the warmth of your hands help mold it around suitable food or a container.</p></li><li class="g-card"><span class="g-icon"><i data-lucide="package-check"></i></span><small>STEP 3</small><h3>Seal</h3><p>Press the edges together to help the wrap hold its shape.</p></li></ol>
+  <div class="g-avoid"><h3>Avoid</h3><ul><li><i data-lucide="x-circle"></i>Raw meat or fish</li><li><i data-lucide="x-circle"></i>Hot food</li><li><i data-lucide="x-circle"></i>Microwave or oven</li></ul></div>
+  <p class="g-note">General beeswax-wrap recommendations, not findings from the BUBUNYOG experiment. <a href="https://www.beeswrap.com/pages/faq" target="_blank" rel="noopener noreferrer">Care guidance source</a></p>
 </section>
-
+<section data-tab="care" class="g-panel">
+  <h2>Wash, dry, store</h2><p class="g-sub">Gentle care helps keep your wrap reusable.</p>
+  <ol class="g-grid"><li class="g-card"><span class="g-icon"><i data-lucide="droplets"></i></span><small>STEP 1</small><h3>Wash</h3><p>Hand wash gently with cool water and mild dish soap, then rinse off all residue.</p></li><li class="g-card"><span class="g-icon"><i data-lucide="wind"></i></span><small>STEP 2</small><h3>Dry</h3><p>Let it air dry completely.</p></li><li class="g-card"><span class="g-icon"><i data-lucide="archive"></i></span><small>STEP 3</small><h3>Store</h3><p>Fold or roll it neatly. Keep it cool, dry and out of direct sunlight.</p></li></ol>
+  <div class="g-avoid"><h3>Avoid</h3><ul><li><i data-lucide="x-circle"></i>Dishwasher</li><li><i data-lucide="x-circle"></i>Direct heat</li><li><i data-lucide="x-circle"></i>Microwave or oven</li></ul></div>
+  <p class="g-note">General beeswax-wrap recommendations, not findings from the BUBUNYOG experiment. <a href="https://www.beeswrap.com/pages/faq" target="_blank" rel="noopener noreferrer">Care guidance source</a></p>
+</section>
 
 <!-- CLOSING -->
 <section class="px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
@@ -922,6 +856,25 @@ main [data-tab][hidden]{display:none}
   if (video.dataset.youtube) {
     video.innerHTML = '<iframe style="width:100%;height:100%;border:0" title="BUBUNYOG production video" allow="encrypted-media; picture-in-picture" allowfullscreen src="https://www.youtube-nocookie.com/embed/' + video.dataset.youtube + '"></iframe>';
   }
+
+  // Show one making step at a time
+  const steps = [...document.querySelectorAll('#steps article')];
+  const controls = document.createElement('div');
+  controls.id = 'step-controls';
+  controls.innerHTML = '<button type="button">← Back</button><strong></strong><button type="button">Next →</button>';
+  steps[0].parentElement.after(controls);
+  const [back, next] = controls.querySelectorAll('button');
+  let current = 0;
+  function showStep(i) {
+    current = i;
+    steps.forEach((step, n) => step.hidden = n !== i);
+    controls.querySelector('strong').textContent = `Step ${i + 1} of ${steps.length}`;
+    back.disabled = i === 0;
+    next.disabled = i === steps.length - 1;
+  }
+  back.addEventListener('click', () => showStep(current - 1));
+  next.addEventListener('click', () => showStep(current + 1));
+  showStep(0);
 
   // Footer year
   document.getElementById('year').textContent = new Date().getFullYear();
